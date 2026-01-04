@@ -12,7 +12,7 @@ import Link from "next/link"
 
 export default function Home() {
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container mx-auto py-12 md:py-24">
       {/* Hero Section */}
       <section className="flex flex-col items-center text-center space-y-6 pb-16">
         <Badge variant="secondary" className="px-4 py-1">
