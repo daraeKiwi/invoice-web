@@ -1,65 +1,90 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { ArrowRight, Code, Palette, Zap } from "lucide-react"
+import Link from "next/link"
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="container py-12 md:py-24">
+      {/* Hero Section */}
+      <section className="flex flex-col items-center text-center space-y-6 pb-16">
+        <Badge variant="secondary" className="px-4 py-1">
+          Next.js v15 Starter Kit
+        </Badge>
+        <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+          빠르게 시작하는
+          <br />
+          <span className="text-primary">모던 웹 개발</span>
+        </h1>
+        <p className="max-w-2xl text-lg text-muted-foreground">
+          Next.js v15, TailwindCSS v4, shadcn/ui로 구축된
+          프로덕션 레벨의 스타터 킷입니다.
+        </p>
+        <div className="flex gap-4">
+          <Button size="lg" asChild>
+            <Link href="/docs">
+              시작하기 <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+          <Button size="lg" variant="outline" asChild>
+            <Link href="https://github.com" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </Link>
+          </Button>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
+
+      {/* Features Section */}
+      <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <Card>
+          <CardHeader>
+            <Zap className="h-10 w-10 text-primary mb-2" />
+            <CardTitle>빠른 성능</CardTitle>
+            <CardDescription>
+              Next.js v15의 최신 기능과 최적화
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            App Router, Server Components, Streaming을 활용한
+            초고속 웹 애플리케이션을 구축하세요.
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <Palette className="h-10 w-10 text-primary mb-2" />
+            <CardTitle>아름다운 UI</CardTitle>
+            <CardDescription>
+              TailwindCSS v4 + shadcn/ui
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            최신 TailwindCSS v4와 shadcn/ui 컴포넌트로
+            세련된 인터페이스를 손쉽게 만들 수 있습니다.
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <Code className="h-10 w-10 text-primary mb-2" />
+            <CardTitle>개발자 경험</CardTitle>
+            <CardDescription>
+              TypeScript + ESLint + Prettier
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            타입 안정성과 코드 품질을 보장하는
+            완벽한 개발 환경이 준비되어 있습니다.
+          </CardContent>
+        </Card>
+      </section>
     </div>
-  );
+  )
 }
