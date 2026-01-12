@@ -8,5 +8,7 @@
   "enabledMcpjsonServers": [
     "playwright"
   ],
-  "enableAllProjectMcpServers": true
+  "enableAllProjectMcpServers": true,
+  "workingDirectory": "/tmp",
+  "cleanupOnExit": true
 }
