@@ -5,10 +5,8 @@
       "mcp__playwright"
     ]
   },
+  "enableAllProjectMcpServers": true,
   "enabledMcpjsonServers": [
     "playwright"
-  ],
-  "enableAllProjectMcpServers": true,
-  "workingDirectory": "/tmp",
-  "cleanupOnExit": true
+  ]
 }
